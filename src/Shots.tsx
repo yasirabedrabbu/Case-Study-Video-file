@@ -19,6 +19,11 @@ export const Shot: React.FC<{ src: string; index: number; length: number; trans:
   const scale = index % 2 === 0 ? 1.04 + 0.09 * k : 1.13 - 0.09 * k;
   const x = px * (k - 0.5) + Math.sin((f / fps) * 0.9 + index) * 3; // handheld breathing
   const y = py * (k - 0.5) + Math.cos((f / fps) * 0.7 + index) * 2;
+  // very light extra life: a micro tilt and a whisper of scale breathing
+  const rot = Math.sin((f / fps) * 0.35 + index * 1.3) * 0.35;
+  const breath = 1 + Math.sin((f / fps) * 0.6 + index) * 0.006;
+  // a soft reflection sweeping across some shots — barely there on purpose
+  const sweepX = interpolate(f, [0, Math.max(1, length)], [-35, 135], clamp);
 
   const box: React.CSSProperties = {};
   switch (kind) {
@@ -37,10 +42,19 @@ export const Shot: React.FC<{ src: string; index: number; length: number; trans:
         src={staticFile(src)}
         style={{
           width: "100%", height: "100%", objectFit: "cover",
-          transform: `translate(${x}px, ${y}px) scale(${scale})`,
+          transform: `translate(${x}px, ${y}px) scale(${scale * breath}) rotate(${rot}deg)`,
           filter: `contrast(1.08) saturate(0.86) brightness(${1 - dark})`,
         }}
       />
+      {index % 2 === 0 && (
+        <AbsoluteFill
+          style={{
+            background: `linear-gradient(105deg, transparent ${sweepX - 20}%, rgba(255,255,255,0.08) ${sweepX}%, transparent ${sweepX + 20}%)`,
+            mixBlendMode: "screen",
+            pointerEvents: "none",
+          }}
+        />
+      )}
       {kind === "flash" && <AbsoluteFill style={{ background: "#fff", opacity: (1 - p) * 0.85 }} />}
     </AbsoluteFill>
   );

@@ -1,0 +1,60 @@
+name: Render 1080p60
+
+# Manual trigger from the Actions tab. The composition is already 1920x1080 @ 60fps,
+# so rendering it natively produces a 1080p/60fps file.
+on:
+  workflow_dispatch:
+    inputs:
+      frames:
+        description: "Optional frame range to render, e.g. 0-599. Leave empty for the full video."
+        required: false
+        default: ""
+      crf:
+        description: "H.264 quality (lower = better/larger). 18 is a good default."
+        required: false
+        default: "18"
+
+# Only one render at a time for this branch.
+concurrency:
+  group: render-1080p60-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  render:
+    name: Render video
+    runs-on: ubuntu-latest
+    # Full video is ~26k frames; give the runner up to 5h50m before GitHub kills it.
+    timeout-minutes: 350
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Render
+        env:
+          FRAMES: ${{ github.event.inputs.frames }}
+          CRF: ${{ github.event.inputs.crf }}
+        run: |
+          ARGS=(src/index.ts DB-Cooper-Evidence-Never-Found out/DB-Cooper-Evidence-Never-Found-1080p60.mp4)
+          ARGS+=(--codec=h264 --crf="${CRF:-18}" --concurrency=4)
+          if [ -n "$FRAMES" ]; then
+            ARGS+=(--frames="$FRAMES")
+          fi
+          npx remotion render "${ARGS[@]}"
+
+      - name: Upload rendered video
+        uses: actions/upload-artifact@v4
+        with:
+          name: DB-Cooper-Evidence-Never-Found-1080p60
+          path: out/DB-Cooper-Evidence-Never-Found-1080p60.mp4
+          if-no-files-found: error
+          retention-days: 14
+          compression-level: 0
