@@ -1,4 +1,5 @@
 import { IMAGES } from "./manifest";
+import type { IconName } from "./icons";
 
 export const CHAPTERS = [
   { title: "THE HIJACKING", audio: "audio/voice1.mp3", srt: "srt/voice1.srt" },
@@ -90,29 +91,44 @@ export const SHOTS: [number, string][][] = [
 ];
 
 export type Callout =
-  | { kind: "date"; at: number; dur: number; text: string; sub?: string }
+  | { kind: "date"; at: number; dur: number; text: string; sub?: string; icon?: IconName }
   | { kind: "stamp"; at: number; dur: number; title: string; sub?: string }
   | { kind: "stat"; at: number; dur: number; prefix?: string; value: number; suffix?: string; label: string }
   | { kind: "big"; at: number; dur: number; lines: string[]; delays?: number[] }
-  | { kind: "tag"; at: number; dur: number; text: string; sub?: string }
+  | { kind: "tag"; at: number; dur: number; text: string; sub?: string; icon?: IconName }
   | { kind: "swap"; at: number; dur: number; from: string; to: string }
   | { kind: "choice"; at: number; dur: number; head?: string; a: string; b: string; aAt: number; bAt: number }
   | { kind: "cta"; at: number; dur: number };
 
 export const CALLOUTS: Callout[][] = [
   [
+    { kind: "date", at: 0.24, dur: 4.6, text: "NOVEMBER 24, 1971", sub: "THE NIGHT BEFORE THANKSGIVING", icon: "calendar" },
+    { kind: "tag", at: 46.8, dur: 5.2, text: "FLIGHT 305", sub: "PORTLAND → SEATTLE · ABOUT 30 MIN", icon: "plane" },
+    { kind: "tag", at: 57.9, dur: 3.4, text: "TICKET NAME: DAN COOPER", sub: "PAID IN CASH", icon: "ticket" },
     { kind: "swap", at: 117.6, dur: 4.4, from: "D.B. COOPER", to: "DAN COOPER" },
   ],
-  [],
   [
-    { kind: "date", at: 0.16, dur: 4.4, text: "FEBRUARY 1980", sub: "COLUMBIA RIVER, WASHINGTON" },
-    { kind: "tag", at: 4.9, dur: 4.0, text: "BRIAN INGRAM · AGE 8", sub: "RAKING SAND FOR A CAMPFIRE" },
+    { kind: "tag", at: 0.3, dur: 3.8, text: "HIS REAL ALIAS", sub: "DAN COOPER — NOT D.B.", icon: "id" },
+    { kind: "tag", at: 4.7, dur: 5.0, text: "NEWSPAPER MIX-UP", sub: "A DIFFERENT MAN NAMED D.B. COOPER", icon: "news" },
+    { kind: "tag", at: 65.0, dur: 4.6, text: "NINE YEARS LATER", sub: "A BOY · A CAMPFIRE · A RIVERBANK", icon: "clock" },
+  ],
+  [
+    { kind: "date", at: 0.16, dur: 4.4, text: "FEBRUARY 1980", sub: "COLUMBIA RIVER, WASHINGTON", icon: "calendar" },
+    { kind: "tag", at: 4.9, dur: 4.0, text: "BRIAN INGRAM · AGE 8", sub: "RAKING SAND FOR A CAMPFIRE", icon: "person" },
     { kind: "stamp", at: 21.6, dur: 2.5, title: "EVIDENCE #1", sub: "THE MONEY" },
+    { kind: "tag", at: 24.1, dur: 5.1, text: "ONLY RANSOM EVER FOUND", sub: "AND IT RAISED MORE QUESTIONS", icon: "money" },
     { kind: "choice", at: 32.2, dur: 6.7, head: "TWO THEORIES", a: "THE RIVER CARRIED IT", b: "SOMEONE BURIED IT", aAt: 0, bAt: 2.6 },
+    { kind: "tag", at: 73.5, dur: 5.6, text: "2016 · FBI STOPS ACTIVE WORK", sub: "AFTER 45 YEARS", icon: "police" },
+    { kind: "tag", at: 83.1, dur: 5.5, text: "THE TIE", sub: "STILL IN AN EVIDENCE BOX", icon: "archive" },
   ],
   [
     { kind: "stamp", at: 0.2, dur: 2.8, title: "EVIDENCE #2", sub: "THE TIE" },
+    { kind: "tag", at: 3.1, dur: 4.0, text: "INDEPENDENT RESEARCHERS", sub: "POWERFUL MICROSCOPES", icon: "microscope" },
+    { kind: "tag", at: 19.9, dur: 3.6, text: "1971 · TITANIUM WAS RARE", sub: "AEROSPACE · MANUFACTURING", icon: "industry" },
     { kind: "stamp", at: 47.25, dur: 2.8, title: "EVIDENCE #3", sub: "THE PARACHUTE" },
+    { kind: "tag", at: 57.1, dur: 4.0, text: "DECEMBER 2025", sub: "QUIETLY RETURNED TO THE FAMILY", icon: "calendar" },
+    { kind: "tag", at: 68.5, dur: 6.0, text: "LAWSUIT VS. THE FBI", sub: "TEST THE TIE FOR DNA", icon: "law" },
+    { kind: "tag", at: 79.6, dur: 4.2, text: "NEW FBI FILES", sub: "MORE SUSPECTS · MORE NAMES", icon: "files" },
     { kind: "choice", at: 107.8, dur: 13.6, head: "TWO STORIES", a: "A SKILLED MAN WALKED AWAY", b: "A MAN DIED ALONE · THE RIVER TOOK THE MONEY", aAt: 1.8, bAt: 8.7 },
     { kind: "choice", at: 133.2, dur: 5.1, head: "WHAT DO YOU THINK?", a: "HE SURVIVED THE JUMP", b: "THE FOREST KEPT HIM", aAt: 1.3, bAt: 3.2 },
     { kind: "cta", at: 140.7, dur: 10.9 },

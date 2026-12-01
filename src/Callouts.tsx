@@ -3,6 +3,7 @@ import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import type { SpringConfig } from "remotion";
 import { T, clamp } from "./theme";
 import { Sfx } from "./fx";
+import { TabIcon, type IconName } from "./icons";
 import type { Callout } from "./data";
 
 const plate: React.CSSProperties = { background: "rgba(7,8,10,0.6)" };
@@ -20,61 +21,73 @@ const useLife = () => {
 };
 
 const tabCard: React.CSSProperties = {
-  background: "linear-gradient(135deg, rgba(10,11,14,0.88), rgba(10,11,14,0.58))",
-  border: "1px solid rgba(236,228,208,0.16)",
-  borderLeft: `4px solid ${T.color.amber}`,
-  borderRadius: 4,
-  boxShadow: "0 16px 48px rgba(0,0,0,0.55)",
+  display: "flex",
+  alignItems: "center",
+  gap: 14,
+  background: "linear-gradient(135deg, rgba(12,13,17,0.42), rgba(12,13,17,0.20))",
+  backdropFilter: "blur(20px) saturate(130%)",
+  WebkitBackdropFilter: "blur(20px) saturate(130%)",
+  border: "1px solid rgba(236,228,208,0.18)",
+  borderRadius: 12,
+  boxShadow: "0 18px 50px rgba(0,0,0,0.45), inset 0 1px 0 rgba(236,228,208,0.08)",
 };
 
-const TabDiamond: React.FC = () => (
-  <span style={{ flex: "0 0 auto", width: 10, height: 10, background: T.color.amber, transform: "rotate(45deg)" }} />
-);
+const iconChip: React.CSSProperties = {
+  width: 52, height: 52, borderRadius: 10, flex: "0 0 auto",
+  display: "flex", alignItems: "center", justifyContent: "center",
+  background: "rgba(242,182,50,0.10)",
+  border: "1px solid rgba(242,182,50,0.32)",
+  color: T.color.amber,
+};
 
-// Compact "archive file tab" label. Same anchor and timing as before, new skin.
-const DateStamp: React.FC<{ text: string; sub?: string }> = ({ text, sub }) => {
+// Compact icon-led "file tab". Same anchor and timing as before, new skin.
+const DateStamp: React.FC<{ text: string; sub?: string; icon?: IconName }> = ({ text, sub, icon = "calendar" }) => {
   const { f, fps, out, spr, breathe } = useLife();
   const s = spr(0);
+  const chip = spr(0.12, T.spring.pop);
   const per = Math.round(0.045 * fps);
   const n = Math.min(text.length, Math.floor(f / per));
   const done = n >= text.length;
   const subS = spr(text.length * 0.03 + 0.2);
   return (
-    <div style={{ position: "absolute", left: 110, top: 100, ...tabCard, padding: "16px 30px 18px 24px",
-      opacity: out * Math.min(1, s * 4), transform: `translateX(${(1 - s) * -26}px) translateY(${breathe * 0.5}px)` }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-        <TabDiamond />
-        <div style={{ fontFamily: T.font.type, fontSize: 50, letterSpacing: 2, color: T.color.paper, whiteSpace: "pre",
-          textShadow: shadow }}>
-          {text.slice(0, n)}
-          <span style={{ display: "inline-block", width: 3, height: 38, background: T.color.amber, marginLeft: 4,
-            verticalAlign: "-3px", opacity: done ? 0 : 1 }} />
-        </div>
+    <div style={{ position: "absolute", left: 110, top: 100, ...tabCard, padding: "12px 26px 12px 12px",
+      opacity: out * Math.min(1, s * 4), transform: `translateX(${(1 - s) * -26}px) translateY(${breathe * 0.4}px)` }}>
+      <div style={{ ...iconChip, transform: `scale(${0.6 + 0.4 * chip})`, opacity: Math.min(1, chip * 3) }}>
+        <TabIcon name={icon} />
       </div>
-      {sub && (
-        <div style={{ fontFamily: T.font.type, fontSize: 21, letterSpacing: 3, color: T.color.dim, marginTop: 6, marginLeft: 22,
-          opacity: subS, transform: `translateX(${(1 - subS) * -14}px)` }}>{sub}</div>
-      )}
+      <div>
+        <div style={{ fontFamily: T.font.type, fontSize: 46, letterSpacing: 2, lineHeight: 1.05, color: T.color.paper,
+          whiteSpace: "pre", textShadow: shadow }}>
+          {text.slice(0, n)}
+          <span style={{ display: "inline-block", width: 3, height: 34, background: T.color.amber, marginLeft: 4,
+            verticalAlign: "-2px", opacity: done ? 0 : 1 }} />
+        </div>
+        {sub && (
+          <div style={{ fontFamily: T.font.type, fontSize: 19, letterSpacing: 3, color: T.color.dim, marginTop: 4,
+            opacity: subS, transform: `translateX(${(1 - subS) * -12}px)` }}>{sub}</div>
+        )}
+      </div>
     </div>
   );
 };
 
-const Tag: React.FC<{ text: string; sub?: string }> = ({ text, sub }) => {
+const Tag: React.FC<{ text: string; sub?: string; icon?: IconName }> = ({ text, sub, icon = "file" }) => {
   const { out, spr, breathe } = useLife();
-  const s = spr(0), t1 = spr(0.08), t2 = spr(0.24);
+  const s = spr(0), chip = spr(0.12, T.spring.pop), t1 = spr(0.05), t2 = spr(0.22);
   return (
-    <div style={{ position: "absolute", left: 110, top: 100, ...tabCard, padding: "16px 30px 18px 24px",
-      opacity: out, transform: `translateX(${(1 - s) * -24}px) translateY(${breathe * 0.5}px)` }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 12, opacity: t1,
-        transform: `translateX(${(1 - t1) * -18}px)` }}>
-        <TabDiamond />
-        <div style={{ fontFamily: T.font.display, fontSize: 58, letterSpacing: 3, lineHeight: 1, color: T.color.paper,
-          textShadow: shadow }}>{text}</div>
+    <div style={{ position: "absolute", left: 110, top: 100, ...tabCard, padding: "12px 26px 12px 12px",
+      opacity: out, transform: `translateX(${(1 - s) * -26}px) translateY(${breathe * 0.4}px)` }}>
+      <div style={{ ...iconChip, transform: `scale(${0.6 + 0.4 * chip})`, opacity: Math.min(1, chip * 3) }}>
+        <TabIcon name={icon} />
       </div>
-      {sub && (
-        <div style={{ fontFamily: T.font.type, fontSize: 21, letterSpacing: 3, color: T.color.dim, marginTop: 6, marginLeft: 22,
-          opacity: t2, transform: `translateX(${(1 - t2) * -12}px)` }}>{sub}</div>
-      )}
+      <div>
+        <div style={{ fontFamily: T.font.display, fontSize: 50, letterSpacing: 2.5, lineHeight: 1, color: T.color.paper,
+          textShadow: shadow, opacity: t1, transform: `translateX(${(1 - t1) * -16}px)` }}>{text}</div>
+        {sub && (
+          <div style={{ fontFamily: T.font.type, fontSize: 19, letterSpacing: 3, color: T.color.dim, marginTop: 4,
+            opacity: t2, transform: `translateX(${(1 - t2) * -12}px)` }}>{sub}</div>
+        )}
+      </div>
     </div>
   );
 };
@@ -223,8 +236,8 @@ const Cta: React.FC = () => {
 
 export const CalloutView: React.FC<{ c: Callout }> = ({ c }) => {
   switch (c.kind) {
-    case "date": return <><DateStamp text={c.text} sub={c.sub} /><Sfx name="typing" vol={0.3} /></>;
-    case "tag": return <><Tag text={c.text} sub={c.sub} /></>;
+    case "date": return <><DateStamp text={c.text} sub={c.sub} icon={c.icon} /><Sfx name="typing" vol={0.3} /></>;
+    case "tag": return <><Tag text={c.text} sub={c.sub} icon={c.icon} /></>;
     case "stamp": return <><Stamp title={c.title} sub={c.sub} /><Sfx name="stamp" vol={0.6} /></>;
     case "stat": return <><Stat {...c} /><Sfx name="count" vol={0.35} /></>;
     case "big": return <><Big lines={c.lines} delays={c.delays} /><Sfx name="hit" vol={0.3} /></>;

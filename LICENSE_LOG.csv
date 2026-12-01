@@ -91,3 +91,4 @@
 "@remotion/google-fonts/BebasNeue","font","Google Fonts (Bebas Neue)","Google Fonts licence (verify per family - OFL/Apache)","No","REQUIRES VERIFICATION","Confirm each family's licence file before redistribution."
 "@remotion/google-fonts/SpecialElite","font","Google Fonts (Special Elite)","Google Fonts licence (verify per family - OFL/Apache)","No","REQUIRES VERIFICATION","Confirm each family's licence file before redistribution."
 "@remotion/google-fonts/Inter","font","Google Fonts (Inter)","Google Fonts licence (verify per family - OFL/Apache)","No","REQUIRES VERIFICATION","Confirm each family's licence file before redistribution."
+"@hugeicons/react + @hugeicons/core-free-icons","icon_library","npm (Hugeicons)","MIT (from package.json)","No","Verified in package.json","Free icon set used for callout tabs; confirm MIT terms before redistribution."
