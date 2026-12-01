@@ -13,6 +13,11 @@ on:
         description: "H.264 quality (lower = better/larger). 18 is a good default."
         required: false
         default: "18"
+  # Pushing a tag like "render-v1" starts a full render. Handy from the terminal
+  # without the GitHub CLI: git tag render-v1 && git push origin render-v1
+  push:
+    tags:
+      - "render-*"
 
 # Only one render at a time for this branch.
 concurrency:
