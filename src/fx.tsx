@@ -12,7 +12,9 @@ export const BgMesh: React.FC = () => {
       <AbsoluteFill
         style={{
           background: `radial-gradient(60% 70% at ${30 + a(0.21) * 12}% ${40 + a(0.17) * 12}%, #1c2b2f 0%, transparent 70%),
-                       radial-gradient(50% 60% at ${72 + a(0.13) * 10}% ${65 + a(0.19) * 10}%, #2a1c10 0%, transparent 70%)`,
+                               radial-gradient(50% 60% at ${72 + a(0.13) * 10}% ${65 + a(0.19) * 10}%, #2a1c10 0%, transparent 70%)`,
+
+          translate: "-1px 0px"
         }}
       />
     </AbsoluteFill>

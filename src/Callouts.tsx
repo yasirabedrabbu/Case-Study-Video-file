@@ -19,25 +19,41 @@ const useLife = () => {
   return { f, fps, out, spr, breathe: Math.sin((f / fps) * 1.6) * 3 };
 };
 
+const tabCard: React.CSSProperties = {
+  background: "linear-gradient(135deg, rgba(10,11,14,0.88), rgba(10,11,14,0.58))",
+  border: "1px solid rgba(236,228,208,0.16)",
+  borderLeft: `4px solid ${T.color.amber}`,
+  borderRadius: 4,
+  boxShadow: "0 16px 48px rgba(0,0,0,0.55)",
+};
+
+const TabDiamond: React.FC = () => (
+  <span style={{ flex: "0 0 auto", width: 10, height: 10, background: T.color.amber, transform: "rotate(45deg)" }} />
+);
+
+// Compact "archive file tab" label. Same anchor and timing as before, new skin.
 const DateStamp: React.FC<{ text: string; sub?: string }> = ({ text, sub }) => {
   const { f, fps, out, spr, breathe } = useLife();
   const s = spr(0);
-  const per = Math.round(0.05 * fps);
+  const per = Math.round(0.045 * fps);
   const n = Math.min(text.length, Math.floor(f / per));
-  const cursor = Math.floor(f / (fps * 0.25)) % 2 === 0;
-  const subS = spr(text.length * 0.05 + 0.15);
+  const done = n >= text.length;
+  const subS = spr(text.length * 0.03 + 0.2);
   return (
-    <div style={{ position: "absolute", left: 110, top: 100, ...plate, padding: "22px 34px",
-      borderLeft: `8px solid ${T.color.red}`, opacity: out * Math.min(1, s * 3),
-      transform: `translateY(${(1 - s) * -36 + breathe}px)` }}>
-      <div style={{ fontFamily: T.font.type, fontSize: 66, color: T.color.paper, textShadow: shadow, whiteSpace: "pre" }}>
-        {text.slice(0, n)}
-        <span style={{ display: "inline-block", width: 26, height: 52, background: T.color.paper,
-          marginLeft: 6, verticalAlign: "-6px", opacity: cursor ? 1 : 0 }} />
+    <div style={{ position: "absolute", left: 110, top: 100, ...tabCard, padding: "16px 30px 18px 24px",
+      opacity: out * Math.min(1, s * 4), transform: `translateX(${(1 - s) * -26}px) translateY(${breathe * 0.5}px)` }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        <TabDiamond />
+        <div style={{ fontFamily: T.font.type, fontSize: 50, letterSpacing: 2, color: T.color.paper, whiteSpace: "pre",
+          textShadow: shadow }}>
+          {text.slice(0, n)}
+          <span style={{ display: "inline-block", width: 3, height: 38, background: T.color.amber, marginLeft: 4,
+            verticalAlign: "-3px", opacity: done ? 0 : 1 }} />
+        </div>
       </div>
       {sub && (
-        <div style={{ fontFamily: T.font.type, fontSize: 28, letterSpacing: 6, color: T.color.dim, marginTop: 8,
-          opacity: subS, transform: `translateY(${(1 - subS) * 14}px)` }}>{sub}</div>
+        <div style={{ fontFamily: T.font.type, fontSize: 21, letterSpacing: 3, color: T.color.dim, marginTop: 6, marginLeft: 22,
+          opacity: subS, transform: `translateX(${(1 - subS) * -14}px)` }}>{sub}</div>
       )}
     </div>
   );
@@ -45,16 +61,19 @@ const DateStamp: React.FC<{ text: string; sub?: string }> = ({ text, sub }) => {
 
 const Tag: React.FC<{ text: string; sub?: string }> = ({ text, sub }) => {
   const { out, spr, breathe } = useLife();
-  const line = spr(0), t1 = spr(0.1), t2 = spr(0.3);
+  const s = spr(0), t1 = spr(0.08), t2 = spr(0.24);
   return (
-    <div style={{ position: "absolute", left: 110, top: 100, ...plate, padding: "22px 34px 24px",
-      opacity: out, transform: `translateY(${breathe}px)` }}>
-      <div style={{ height: 6, width: 190 * line, background: T.color.red, marginBottom: 14 }} />
-      <div style={{ fontFamily: T.font.display, fontSize: 78, letterSpacing: 3, color: T.color.paper, textShadow: shadow,
-        opacity: t1, transform: `translateX(${(1 - t1) * -50}px)` }}>{text}</div>
+    <div style={{ position: "absolute", left: 110, top: 100, ...tabCard, padding: "16px 30px 18px 24px",
+      opacity: out, transform: `translateX(${(1 - s) * -24}px) translateY(${breathe * 0.5}px)` }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 12, opacity: t1,
+        transform: `translateX(${(1 - t1) * -18}px)` }}>
+        <TabDiamond />
+        <div style={{ fontFamily: T.font.display, fontSize: 58, letterSpacing: 3, lineHeight: 1, color: T.color.paper,
+          textShadow: shadow }}>{text}</div>
+      </div>
       {sub && (
-        <div style={{ fontFamily: T.font.type, fontSize: 28, letterSpacing: 4, color: T.color.dim, marginTop: 4,
-          opacity: t2, transform: `translateX(${(1 - t2) * -30}px)` }}>{sub}</div>
+        <div style={{ fontFamily: T.font.type, fontSize: 21, letterSpacing: 3, color: T.color.dim, marginTop: 6, marginLeft: 22,
+          opacity: t2, transform: `translateX(${(1 - t2) * -12}px)` }}>{sub}</div>
       )}
     </div>
   );
