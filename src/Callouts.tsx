@@ -32,11 +32,8 @@ const tabCard: React.CSSProperties = {
   boxShadow: "0 18px 50px rgba(0,0,0,0.45), inset 0 1px 0 rgba(236,228,208,0.08)",
 };
 
-const iconChip: React.CSSProperties = {
-  width: 52, height: 52, borderRadius: 10, flex: "0 0 auto",
-  display: "flex", alignItems: "center", justifyContent: "center",
-  background: "rgba(242,182,50,0.10)",
-  border: "1px solid rgba(242,182,50,0.32)",
+const iconBox: React.CSSProperties = {
+  display: "flex", alignItems: "center", justifyContent: "center", flex: "0 0 auto",
   color: T.color.amber,
 };
 
@@ -50,10 +47,10 @@ const DateStamp: React.FC<{ text: string; sub?: string; icon?: IconName }> = ({ 
   const done = n >= text.length;
   const subS = spr(text.length * 0.03 + 0.2);
   return (
-    <div style={{ position: "absolute", left: 110, top: 100, ...tabCard, padding: "12px 26px 12px 12px",
+    <div style={{ position: "absolute", left: 72, top: 64, ...tabCard, padding: "8px 22px 8px 8px",
       opacity: out * Math.min(1, s * 4), transform: `translateX(${(1 - s) * -26}px) translateY(${breathe * 0.4}px)` }}>
-      <div style={{ ...iconChip, transform: `scale(${0.6 + 0.4 * chip})`, opacity: Math.min(1, chip * 3) }}>
-        <TabIcon name={icon} />
+      <div style={{ ...iconBox, transform: `scale(${0.6 + 0.4 * chip})`, opacity: Math.min(1, chip * 3) }}>
+        <TabIcon name={icon} size={52} />
       </div>
       <div>
         <div style={{ fontFamily: T.font.type, fontSize: 46, letterSpacing: 2, lineHeight: 1.05, color: T.color.paper,
@@ -75,10 +72,10 @@ const Tag: React.FC<{ text: string; sub?: string; icon?: IconName }> = ({ text, 
   const { out, spr, breathe } = useLife();
   const s = spr(0), chip = spr(0.12, T.spring.pop), t1 = spr(0.05), t2 = spr(0.22);
   return (
-    <div style={{ position: "absolute", left: 110, top: 100, ...tabCard, padding: "12px 26px 12px 12px",
+    <div style={{ position: "absolute", left: 72, top: 64, ...tabCard, padding: "8px 22px 8px 8px",
       opacity: out, transform: `translateX(${(1 - s) * -26}px) translateY(${breathe * 0.4}px)` }}>
-      <div style={{ ...iconChip, transform: `scale(${0.6 + 0.4 * chip})`, opacity: Math.min(1, chip * 3) }}>
-        <TabIcon name={icon} />
+      <div style={{ ...iconBox, transform: `scale(${0.6 + 0.4 * chip})`, opacity: Math.min(1, chip * 3) }}>
+        <TabIcon name={icon} size={52} />
       </div>
       <div>
         <div style={{ fontFamily: T.font.display, fontSize: 50, letterSpacing: 2.5, lineHeight: 1, color: T.color.paper,
