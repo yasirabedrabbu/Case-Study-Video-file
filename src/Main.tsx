@@ -74,9 +74,7 @@ const Intro: React.FC = () => {
       <div style={{ position: "absolute", left: 0, right: 0, top: 700, textAlign: "center", fontFamily: T.font.type,
         fontSize: 64, letterSpacing: 10, color: T.color.amber }}>{sub.slice(0, nSub)}</div>
       <Wipe mode="out" start={durationInFrames - Math.round(WIPE_SEC * fps)} />
-      <Sfx name="riser" at={0} vol={0.5} />
       <Sfx name="hit" at={2.7} vol={0.7} />
-      <Sfx name="whoosh" at={(durationInFrames - Math.round(WIPE_SEC * fps)) / fps} vol={0.5} />
     </AbsoluteFill>
   );
 };
@@ -99,7 +97,6 @@ const Chapter: React.FC<{ idx: number; data: ChapterData }> = ({ idx, data }) =>
       {shots.map((s, j) => (
         <Sequence key={j} from={s.from} durationInFrames={s.to - s.from + trans}>
           <Shot src={s.src} index={idx * 100 + j} length={s.to - s.from + trans} trans={trans} />
-          {j > 0 && <Sfx name="swish" vol={0.14} />}
         </Sequence>
       ))}
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,.35) 0%, transparent 28%, transparent 52%, rgba(0,0,0,.78) 100%)" }} />
@@ -111,10 +108,8 @@ const Chapter: React.FC<{ idx: number; data: ChapterData }> = ({ idx, data }) =>
       <Captions cues={data.cues} />
       <ChapterCard n={idx + 1} title={CHAPTERS[idx].title} />
       <Audio src={staticFile(CHAPTERS[idx].audio)} volume={1} />
-      <Sfx name="whoosh" at={0} vol={0.5} />
       <Wipe mode="in" start={0} />
       {!last && <Wipe mode="out" start={dur - wipeF} />}
-      {!last && <Sfx name="whoosh" at={(dur - wipeF) / fps} vol={0.5} />}
       {last && <AbsoluteFill style={{ background: "#000", opacity: fadeEnd }} />}
     </AbsoluteFill>
   );
@@ -143,7 +138,15 @@ export const Main: React.FC<MainProps> = ({ chapters }) => {
           <Chapter idx={i} data={c} />
         </Sequence>
       ))}
-      <Audio src={staticFile("audio/music.wav")} loop volume={musicVol} />
+      {/* "extend" keeps the volume curve on the composition clock. Without it,
+          the callback frame resets every 32s loop, so ducking breaks and the
+          music dips to silence at every loop boundary. */}
+      <Audio
+        src={staticFile("audio/music.wav")}
+        loop
+        loopVolumeCurveBehavior="extend"
+        volume={musicVol}
+      />
       <Grade />
       <Grain />
       <Vignette />

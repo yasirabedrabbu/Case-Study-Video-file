@@ -1,5 +1,6 @@
 import React from "react";
 import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
+import type { SpringConfig } from "remotion";
 import { T, clamp } from "./theme";
 import { Sfx } from "./fx";
 import type { Callout } from "./data";
@@ -13,7 +14,7 @@ const useLife = () => {
   const out = interpolate(f, [durationInFrames - Math.round(0.17 * fps), durationInFrames], [1, 0], {
     ...clamp, easing: T.ease.in,
   });
-  const spr = (delay = 0, config: any = T.spring.snap) =>
+  const spr = (delay = 0, config: Partial<SpringConfig> = T.spring.snap) =>
     spring({ frame: f - Math.round(delay * fps), fps, config });
   return { f, fps, out, spr, breathe: Math.sin((f / fps) * 1.6) * 3 };
 };
@@ -205,12 +206,12 @@ const Cta: React.FC = () => {
 export const CalloutView: React.FC<{ c: Callout }> = ({ c }) => {
   switch (c.kind) {
     case "date": return <><DateStamp text={c.text} sub={c.sub} /><Sfx name="typing" vol={0.3} /></>;
-    case "tag": return <><Tag text={c.text} sub={c.sub} /><Sfx name="swish" vol={0.3} /></>;
+    case "tag": return <><Tag text={c.text} sub={c.sub} /></>;
     case "stamp": return <><Stamp title={c.title} sub={c.sub} /><Sfx name="stamp" vol={0.6} /></>;
     case "stat": return <><Stat {...c} /><Sfx name="count" vol={0.35} /></>;
     case "big": return <><Big lines={c.lines} delays={c.delays} /><Sfx name="hit" vol={0.3} /></>;
     case "swap": return <><Swap from={c.from} to={c.to} /><Sfx name="stamp" at={2.1} vol={0.5} /><Sfx name="ding" at={2.9} vol={0.3} /></>;
-    case "choice": return <><Choice {...c} /><Sfx name="swish" at={c.aAt} vol={0.3} /><Sfx name="swish" at={c.bAt} vol={0.3} /></>;
+    case "choice": return <><Choice {...c} /></>;
     case "cta": return <><Cta /><Sfx name="ding" at={1.9} vol={0.4} /></>;
   }
 };
