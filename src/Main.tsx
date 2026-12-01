@@ -54,6 +54,9 @@ const Intro: React.FC = () => {
   return (
     <AbsoluteFill>
       <Shot src={resolveImage("spotlight_illuminating_archive_box")} index={0} length={durationInFrames} trans={Math.round(0.8 * fps)} dark={0.45} />
+      <Grade />
+      <Grain />
+      <Vignette />
       <AbsoluteFill style={{ background: "radial-gradient(ellipse at center, rgba(7,8,10,.15), rgba(7,8,10,.85))" }} />
       <div style={{ position: "absolute", top: 90, left: 0, right: 0, textAlign: "center", fontFamily: T.font.type,
         fontSize: 30, letterSpacing: 12, color: T.color.dim, opacity: top, transform: `translateY(${(1 - top) * -20}px)` }}>
@@ -99,6 +102,10 @@ const Chapter: React.FC<{ idx: number; data: ChapterData }> = ({ idx, data }) =>
           <Shot src={s.src} index={idx * 100 + j} length={s.to - s.from + trans} trans={trans} />
         </Sequence>
       ))}
+      {/* grade/grain/vignette sit on the footage layer only, below all text */}
+      <Grade />
+      <Grain />
+      <Vignette />
       <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(0,0,0,.35) 0%, transparent 28%, transparent 52%, rgba(0,0,0,.78) 100%)" }} />
       {CALLOUTS[idx].map((c, i) => (
         <Sequence key={i} from={Math.round(c.at * fps)} durationInFrames={Math.round(c.dur * fps)}>
@@ -147,9 +154,6 @@ export const Main: React.FC<MainProps> = ({ chapters }) => {
         loopVolumeCurveBehavior="extend"
         volume={musicVol}
       />
-      <Grade />
-      <Grain />
-      <Vignette />
     </AbsoluteFill>
   );
 };

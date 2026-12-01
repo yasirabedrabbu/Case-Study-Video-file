@@ -3,9 +3,6 @@ import { interpolate, spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { T, clamp } from "./theme";
 import type { Cue } from "./lib";
 
-const HOT =
-  /^[("“]?(\$?\d[\d,.]*\+?|titanium|serial|bomb|fbi|evidence|tie|parachutes?|money|never|silence|cooper|dan)[.,?!)"”]*$/i;
-
 // Rough spoken length of a word: characters plus a pause when it ends a clause.
 const weightOf = (w: string) => {
   const letters = w.replace(/[^A-Za-z0-9$]/g, "").length;
@@ -66,7 +63,7 @@ export const Captions: React.FC<{ cues: Cue[] }> = ({ cues }) => {
               style={{
                 display: "inline-block",
                 fontFamily: T.font.ui, fontWeight: 800, fontSize: 68, lineHeight: 1.12,
-                color: active || HOT.test(w) ? T.color.amber : T.color.paper,
+                color: active ? T.color.amber : T.color.paper,
                 opacity: visible * (spoken ? 1 : 1),
                 transform: `translateY(${(1 - s) * 26}px) scale(${(0.9 + 0.1 * s) * (active ? 1.07 : 1)})`,
                 textShadow: "0 4px 24px rgba(0,0,0,.9)",

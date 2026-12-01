@@ -101,7 +101,7 @@ export type Callout =
 
 export const CALLOUTS: Callout[][] = [
   [
-    { kind: "date", at: 0.24, dur: 4.6, text: "NOVEMBER 24, 1971", sub: "THE NIGHT BEFORE THANKSGIVING" },
+    { kind: "date", at: 0.24, dur: 4.6, text: "NOVEMBER 24, 1971", sub: "THE NIGHT BEFORE Thanks giving" },
     { kind: "stat", at: 19.8, dur: 3.8, prefix: "$", value: 200000, label: "IN CASH" },
     { kind: "stat", at: 26.3, dur: 3.6, value: 50, suffix: "+", label: "YEARS · ALMOST NONE OF IT FOUND" },
     { kind: "big", at: 33.9, dur: 2.9, lines: ["3 PIECES", "OF EVIDENCE"] },

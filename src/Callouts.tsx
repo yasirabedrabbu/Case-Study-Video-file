@@ -196,9 +196,8 @@ const Cta: React.FC = () => {
           SEE YOU IN THE NEXT FILE.
         </div>
       </div>
-      {/* clear space for a YouTube end-screen video element */}
-      <div style={{ position: "absolute", right: 110, top: 250, width: 760, height: 428,
-        border: `2px solid rgba(236,228,208,${0.25 * nxt})` }} />
+      {/* end-screen space is reserved by layout only; no visible border */}
+      <div style={{ position: "absolute", right: 110, top: 250, width: 760, height: 428 }} />
     </>
   );
 };
